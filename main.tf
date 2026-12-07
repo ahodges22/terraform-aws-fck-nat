@@ -82,11 +82,25 @@ resource "aws_instance" "this" {
   subnet_id         = var.public_subnet
   source_dest_check = false
 
+  # EC2 rejects an instance-level subnet when the launch template has a network interface.
+  # Setting the public IP here makes the AWS provider put the subnet on the primary interface.
+  associate_public_ip_address = true
+  vpc_security_group_ids      = [aws_security_group.this[count.index].id]
+
   launch_template {
     id = aws_launch_template.this[count.index].id
   }
 
   tags = local.common_tags
+
+  lifecycle {
+    ignore_changes = [
+      # A stopped instance reports no public IP, which would otherwise force replacement.
+      associate_public_ip_address,
+      # Preserve security groups attached after launch.
+      vpc_security_group_ids,
+    ]
+  }
 }
 
 resource "aws_route" "this" {

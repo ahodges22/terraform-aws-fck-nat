@@ -7,11 +7,11 @@ Warning: Generally you should use a NAT gateway for production purposes. This mo
 
 ```
 module "nat-instance" {
-  source                      = "ahodges22/terraform-aws-fck-nat"
+  source                      = "ahodges22/fck-nat/aws"
   name                        = "dev"
   vpc_id                      = "vpc-xxxx"
   public_subnet               = "subnet-xxxx"
-  private_subnets_cidr_blocks = ["10.10.1.1/24"]
+  private_subnets_cidr_blocks = ["10.10.1.0/24"]
   private_route_table_ids     = ["rtb-xxxx"]
 }
 ```
@@ -60,6 +60,6 @@ No modules.
 
 | Name | Description |
 |------|-------------|
-| <a name="output_instance_id"></a> [instance\_id](#output\_instance\_id) | ID of the security group of the NAT instance |
+| <a name="output_instance_id"></a> [instance\_id](#output\_instance\_id) | ID of the NAT EC2 instance |
 | <a name="output_private_ip"></a> [private\_ip](#output\_private\_ip) | Private IP of the ENI for the NAT instance |
 <!-- END_TF_DOCS -->
