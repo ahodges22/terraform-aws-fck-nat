@@ -4,6 +4,6 @@ output "private_ip" {
 }
 
 output "instance_id" {
-  description = "ID of the security group of the NAT instance"
+  description = "ID of the NAT EC2 instance"
   value       = element(concat(aws_instance.this.*.id, [""]), 0)
 }
