@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" role="img" aria-labelledby="title">
+  <title id="title">Private subnets sharing one route</title>
+  <path fill="#17233c" d="M51 3a10 10 0 0 1 10 0l39 23a10 10 0 0 1 5 9v42a10 10 0 0 1-5 9l-39 23a10 10 0 0 1-10 0L12 86a10 10 0 0 1-5-9V35a10 10 0 0 1 5-9z"/>
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#54dacb" d="M30 34h7c16 0 11 22 27 22M30 78h7c16 0 11-22 27-22"/>
+    <path stroke="#fff" d="M30 56h54M72 44l12 12-12 12"/>
+  </g>
+</svg>

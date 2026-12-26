@@ -1,13 +1,30 @@
-# fck-nat Terraform Module
-A module to spin up a NAT instance running [fck-nat](https://github.com/AndrewGuenther/fck-nat) in an AWS account.
+<p align="center">
+  <img src="docs/fck-nat.svg" alt="fck-nat" width="108" height="108">
+</p>
 
-Warning: Generally you should use a NAT gateway for production purposes. This module provides a very low cost solution for testing and development purposes.
+<h1 align="center">fck-nat for AWS</h1>
 
-## Example Usage
+<p align="center">
+  <a href="https://github.com/ahodges22/terraform-aws-fck-nat/actions/workflows/terraform.yaml"><img src="https://github.com/ahodges22/terraform-aws-fck-nat/actions/workflows/terraform.yaml/badge.svg?branch=main" alt="Terraform CI"></a>
+  <a href="https://registry.terraform.io/modules/ahodges22/fck-nat/aws/latest"><img src="https://img.shields.io/badge/Terraform-Registry-6649d8" alt="Terraform Registry"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-257964" alt="License MIT"></a>
+</p>
 
-```
+Give private subnets outbound internet access through an EC2 instance running [fck-nat](https://github.com/AndrewGuenther/fck-nat).
+
+Use this module for development and testing. Prefer a managed NAT gateway for production.
+
+[Terraform Registry](https://registry.terraform.io/modules/ahodges22/fck-nat/aws/latest) · [Español](README.es-ES.md)
+
+## Example
+
+Replace the IDs and CIDR block with values from your VPC.
+
+```hcl
 module "nat-instance" {
-  source                      = "ahodges22/fck-nat/aws"
+  source  = "ahodges22/fck-nat/aws"
+  version = "1.0.4"
+
   name                        = "dev"
   vpc_id                      = "vpc-xxxx"
   public_subnet               = "subnet-xxxx"
@@ -16,12 +33,14 @@ module "nat-instance" {
 }
 ```
 
+Run `make check` from the repository root to validate the module without deploying resources.
+
 <!-- BEGIN_TF_DOCS -->
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 4.48.0 |
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | n/a |
 
 ## Modules
 
@@ -30,7 +49,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_instance.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance) | resource |
 | [aws_launch_template.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/launch_template) | resource |
 | [aws_route.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/route) | resource |
@@ -43,7 +62,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_enable_monitoring"></a> [enable\_monitoring](#input\_enable\_monitoring) | Enable monitoring on the NAT instance. | `bool` | `false` | no |
 | <a name="input_enabled"></a> [enabled](#input\_enabled) | Enable the fck-nat instance. | `bool` | `true` | no |
 | <a name="input_image_id"></a> [image\_id](#input\_image\_id) | For a user provided AMI. Defaults to the latest fck-nat AMI. | `string` | `""` | no |
@@ -59,7 +78,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_instance_id"></a> [instance\_id](#output\_instance\_id) | ID of the NAT EC2 instance |
 | <a name="output_private_ip"></a> [private\_ip](#output\_private\_ip) | Private IP of the ENI for the NAT instance |
 <!-- END_TF_DOCS -->
