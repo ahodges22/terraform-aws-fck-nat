@@ -2,19 +2,28 @@ name: terraform
 
 on:
   push:
-    branches:
-      - master
+    branches: [main]
   pull_request:
     paths:
       - .github/workflows/terraform.yaml
+      - Makefile
       - '**/*.tf'
       - '**/.terraform.*'
+
+permissions:
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v2
-      - uses: hashicorp/setup-terraform@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.3
+          terraform_wrapper: false
+      - run: terraform fmt -check
       - run: make check

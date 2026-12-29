@@ -1,15 +1,30 @@
+<p align="center">
+  <img src="docs/fck-nat.svg" alt="fck-nat" width="108" height="108">
+</p>
 
+<h1 align="center">fck-nat para AWS</h1>
 
-# Módulo de Terraform para fck-nat
-Un módulo para desplegar una instancia NAT que ejecuta [fck-nat](https://github.com/AndrewGuenther/fck-nat) en una cuenta de AWS.
+<p align="center">
+  <a href="https://github.com/ahodges22/terraform-aws-fck-nat/actions/workflows/terraform.yaml"><img src="https://github.com/ahodges22/terraform-aws-fck-nat/actions/workflows/terraform.yaml/badge.svg?branch=main" alt="Terraform CI"></a>
+  <a href="https://registry.terraform.io/modules/ahodges22/fck-nat/aws/latest"><img src="https://img.shields.io/badge/Terraform-Registry-6649d8" alt="Terraform Registry"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Licencia-MIT-257964" alt="Licencia MIT"></a>
+</p>
 
-Advertencia: En general, deberías usar una pasarela NAT para entornos de producción. Este módulo ofrece una solución de muy bajo costo para fines de prueba y desarrollo.
+Da acceso a Internet a las subredes privadas a través de una instancia EC2 con [fck-nat](https://github.com/AndrewGuenther/fck-nat).
+
+Para pruebas y desarrollo. Para producción, se recomienda una puerta de enlace NAT administrada.
+
+[Registro de Terraform](https://registry.terraform.io/modules/ahodges22/fck-nat/aws/latest) · [English](README.md)
 
 ## Ejemplo de uso
 
-```
+Sustituye los identificadores y el bloque CIDR por los de tu VPC.
+
+```hcl
 module "nat-instance" {
-  source                      = "ahodges22/fck-nat/aws"
+  source  = "ahodges22/fck-nat/aws"
+  version = "1.0.4"
+
   name                        = "dev"
   vpc_id                      = "vpc-xxxx"
   public_subnet               = "subnet-xxxx"
@@ -18,12 +33,14 @@ module "nat-instance" {
 }
 ```
 
+Para validar el módulo sin desplegar recursos, ejecuta `make check` en la raíz del repositorio.
+
 <!-- BEGIN_TF_DOCS -->
 ## Proveedores
 
 | Nombre | Versión |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | 4.48.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | Sin restricción |
 
 ## Módulos
 
